@@ -24,6 +24,30 @@
           "value": "这一猜想询问记录非相干操作的分支结果后，迹距离相干性是否会在平均意义下增大。"
         }
       },
+      "review": {
+        "boundary_cases": "Singular density matrices and singleton dimensions are allowed. Zero-probability branches contribute zero. Completeness is impossible for an empty family on a positive-dimensional input.",
+        "correspondence": {
+          "conclusion": "For every such state and operation the probability-weighted sum over positive-probability normalized outputs is at most the input trace-distance coherence.",
+          "correspondence": "The spectral decomposition realizes the trace-norm minimum as the semidefinite infimum. Applying each operator to a basis projector gives the column criterion. Taking the real trace and dividing by its positive value gives the original outcome weights and output states.",
+          "definitions": "The diagonal reference state is positive semidefinite with unit trace. Equation Twelve minimizes the real trace of a sum of positive semidefinite matrices whose difference is the state minus that reference.",
+          "hypotheses": "The input and output spaces are finite and positive-dimensional. The input is a density matrix. Every operator preserves diagonal states on its own branch and the sum of their conjugate-transpose products is the input identity.",
+          "reviewer": "site-review-XpFDJRYYvI8EqyiHvHifTHM50DPwJ1nNbieSM7G3kU4",
+          "scope": "The registered claim is the unnumbered all-state conjecture. Corollary Three and Proposition Four prove special cases. Conjecture Seven is the separately registered comparison between entrywise coherence and relative entropy coherence.",
+          "source_statement": "Page one asks whether the trace-distance coherence in Equation Two satisfies the selective monotonicity inequality of Equation One for every state. The paragraph after Equation Twelve on page four presents this as the general conjecture."
+        },
+        "dependencies": "The equivalence uses the Hermitian spectral theorem, the trace norm triangle inequality, compactness of the diagonal state simplex, and linear algebra of branch conjugation and traces. The frozen Lean target imports Mathlib.",
+        "domains": "Complex matrices on a positive finite input dimension and independently positive finite output dimensions. The number of Kraus operators is arbitrary and finite, and operators may be rectangular.",
+        "evidence": {
+          "audit_sha256": "12b051ae5aa5dadfba15509177997d119dfc54e4a6bb14853571a6710777c7c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16a4f99f5381bbe53e114b542bb133e3e49484e72baedfe897c6d22c67ca9866"
+        },
+        "nonvacuity": "The singleton identity operator is complete and incoherent on any positive input dimension for any density matrix and attains equality. A zero operator may be appended to exercise the zero-probability case.",
+        "preparer": "site-publication-2e1b7119b41a1da9518dea197a28427060f2b62c",
+        "reviewer": "site-review-XpFDJRYYvI8EqyiHvHifTHM50DPwJ1nNbieSM7G3kU4",
+        "source_sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28",
+        "target_digest": "a11554d75fae2d06188f146c32e7bf8f53c07eafe64280611a716c19898457ae"
+      },
       "source": {
         "authors": [
           "Swapan Rana",
@@ -36,7 +60,7 @@
         "revision": "2e1b7119b41a1da9518dea197a28427060f2b62c",
         "sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a11554d75fae2d06188f146c32e7bf8f53c07eafe64280611a716c19898457ae"
     }
   }
