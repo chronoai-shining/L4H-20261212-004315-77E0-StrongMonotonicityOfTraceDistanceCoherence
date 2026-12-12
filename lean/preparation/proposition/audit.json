@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Density matrices may be singular. At dimension one the only density matrix is diagonal, and its distance to the diagonal state set is zero.",
+      "clause": "trace-distance",
+      "conclusion": "The spectral decomposition attains the trace norm. The triangle inequality gives the same value as a lower bound for every allowed decomposition. Continuity on the compact diagonal state set gives the original minimum.",
+      "definitions": "The set of diagonal states fixes positive semidefiniteness, unit trace, and all off-diagonal entries to zero. The objective is the real trace of the sum of the two positive parts.",
+      "dependencies": "The correspondence uses the spectral theorem for Hermitian matrices, the triangle inequality for the trace norm, and finite-dimensional compactness.",
+      "hypotheses": "For a density matrix and a feasible diagonal state, their difference is Hermitian, which guarantees a positive and negative spectral decomposition.",
+      "nonvacuity": "In each positive dimension the normalized identity is a diagonal density matrix. A spectral decomposition then provides a feasible pair for each input state.",
+      "quantifiers": "For every dimension reached by an input or a positive-probability output, the feasible set ranges over all diagonal states and both positive semidefinite decomposition matrices.",
+      "scope_and_credit": "Rana, Parashar, and Lewenstein give the distance in Equation Two and the exact optimization in Equation Twelve. The trace norm uses the scale in their paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero cannot support trace one. The target includes dimension one as well as pure states, mixed states, and singular density matrices.",
+      "clause": "input-state",
+      "conclusion": "The state is used unchanged for the input coherence and is the matrix conjugated by each Kraus operator to produce the branch.",
+      "definitions": "The two axes of the input matrix are both indexed by the finite input basis. Positive semidefiniteness and unit trace are the density matrix conditions.",
+      "dependencies": "The interpretation uses the finite basis indexing and the trace and positive semidefinite predicates for complex matrices.",
+      "hypotheses": "The input dimension is strictly positive. The input matrix may have arbitrary rank provided it is positive semidefinite and has trace one.",
+      "nonvacuity": "A projection onto any chosen input basis vector has unit trace and is positive semidefinite. An identity Kraus family acts on it in that same dimension.",
+      "quantifiers": "The target ranges over every positive finite input dimension and every complex square matrix at that dimension subject to both state premises.",
+      "scope_and_credit": "The phrase all states in the original question and conjecture covers all finite-dimensional density matrices of the original setup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A column may be entirely zero. A branch with one output row meets the pairwise row condition automatically. Larger output dimensions may vary across branches.",
+      "clause": "incoherent-kraus-family",
+      "conclusion": "Applying the operator to an input basis projector gives the outer product of its corresponding column. Those outer products are diagonal exactly under the stated column condition.",
+      "definitions": "For a fixed column, the constraint on any pair of distinct output rows gives at most one nonzero entry. This is the Kraus condition for preserving diagonal states on that branch.",
+      "dependencies": "The equivalence uses the decomposition of diagonal density matrices into basis projectors, and the fact that a product of nonzero complex entries stays nonzero.",
+      "hypotheses": "The input and output bases are fixed for each represented matrix. The column condition holds for every column of every branch operator.",
+      "nonvacuity": "A one-branch identity gives a valid instance. Adding a zero matrix in a different positive output dimension preserves all family premises.",
+      "quantifiers": "For each finite branch index the target permits an independent positive output dimension and every rectangular complex matrix of that size.",
+      "scope_and_credit": "Equation One allows rectangular incoherent Kraus operators. The explicit entry criterion translates that operation class to the chosen finite bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With positive input dimension the empty sum cannot equal the input identity. Individual zero Kraus operators can occur in a complete family.",
+      "clause": "kraus-completeness",
+      "conclusion": "Cyclicity of the trace and this equality give total branch probability one for a unit-trace input, including branches with zero probability.",
+      "definitions": "Each conjugate transpose reverses the matrix axes. Its product with the original Kraus matrix is a square matrix on the common input space.",
+      "dependencies": "The trace argument uses cyclicity for conformable rectangular products and linearity over the finite sum.",
+      "hypotheses": "The exact equality to the input identity is a premise, imposing trace preservation for the operation obtained by summing the branch outputs.",
+      "nonvacuity": "The singleton identity family is complete in every positive input dimension and its only branch has probability one for every input state.",
+      "quantifiers": "The sum ranges over the same entire finite index set as the continuation of the Lean proposition and the Kraus family in the manuscript.",
+      "scope_and_credit": "The equality appears immediately below Equation One on page one and is preserved as an explicit premise in the formal target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite branch with zero trace is the zero matrix and its term is zero. The conditional sum implements that convention directly.",
+      "clause": "selected-branches",
+      "conclusion": "Scaling the branch by the inverse trace produces a density matrix in that branch output dimension, just as in Equation One.",
+      "definitions": "The branch is the product of the operator, the input state, and the conjugate transpose. The probability is its real trace. The inverse probability acts by scalar multiplication.",
+      "dependencies": "The branch calculation uses preservation of positive semidefiniteness under conjugation and linearity of the trace under scalar multiplication.",
+      "hypotheses": "A positive semidefinite input makes the branch positive semidefinite, hence its trace is real and nonnegative. Strict positivity permits division.",
+      "nonvacuity": "The identity family has a positive-probability branch. Appending a zero operator gives a zero-probability branch with the same completeness equality.",
+      "quantifiers": "The branch and probability are defined for every finite branch index. The normalized output is used only for indices with strictly positive probability.",
+      "scope_and_credit": "This is the selective-output convention immediately below Equation One in the paper. The manuscript makes the zero-probability convention explicit in the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deterministic and zero-probability branches are allowed, and equality is permitted. The positive input dimension rules out a complete empty family.",
+      "clause": "strong-monotonicity",
+      "conclusion": "The average output coherence is on the left of a non-strict less-than-or-equal comparison, with the coherence of the original input on the right.",
+      "definitions": "Each positive term is probability times the trace-distance coherence of the normalized output in its own dimension. The right side uses the same coherence at the input dimension.",
+      "dependencies": "The comparison depends on the same semidefinite coherence objective for each normalized output and the input, and on the branch probabilities derived from the trace.",
+      "hypotheses": "The positivity check applies only to branch selection. The earlier state, dimension, incoherence, and completeness conditions apply to the entire operation.",
+      "nonvacuity": "An identity instrument instantiates all premises with equality. The all-state statement also includes mixed inputs and families with more than one possible outcome.",
+      "quantifiers": "The inequality follows all universal binders and every premise, so it is asserted for every eligible input state and every eligible finite incoherent operation.",
+      "scope_and_credit": "The positive proposition is Equation One specialized to the trace distance from Equation Two, as asked on page one and conjectured after Equation Twelve on page four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16a4f99f5381bbe53e114b542bb133e3e49484e72baedfe897c6d22c67ca9866",
+  "repository": "lean4human/L4H-20261212-004315-77E0-StrongMonotonicityOfTraceDistanceCoherence",
+  "reviewer_operation": "site-review-XpFDJRYYvI8EqyiHvHifTHM50DPwJ1nNbieSM7G3kU4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question on page one and its conjectural formulation on page four specify the same universal inequality. The manuscript and target cover the full density matrix domain, the same-dimensional diagonal reference state for each coherence evaluation, all finite rectangular incoherent Kraus families, the completeness equality, the normalized branch states and their weights, and the original inequality direction. The optimization in Equation Twelve agrees with the distance in Equation Two for every state evaluated. Corollary Three and Proposition Four supply partial results, and the same-dimension discussion on page six is a restriction covered by this proposition.",
+  "source_digest": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28",
+  "target_id": "proposition"
+}

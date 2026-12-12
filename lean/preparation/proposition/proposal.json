@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each dimension $n$, let $\\mathcal I_n$ be the set of diagonal positive semidefinite matrices of trace one in the chosen basis. For a density matrix $\\sigma$ on $\\mathbb C^n$, define its trace-distance coherence by\n\\[\nC_{\\mathrm{tr}}(\\sigma)=\\min_{\\delta\\in\\mathcal I_n}\\|\\sigma-\\delta\\|_1,\n\\qquad\n\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n\\]",
+      "id": "trace-distance",
+      "lean_fragment": "  let diagonalState := fun (n : ℕ) (D : Matrix (Fin n) (Fin n) ℂ) =>\n    D.PosSemidef ∧ D.trace = 1 ∧ ∀ i j : Fin n, i ≠ j → D i j = 0\n  let coherence := fun (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) =>\n    sInf {v : ℝ | ∃ D P N : Matrix (Fin n) (Fin n) ℂ,\n      diagonalState n D ∧ P.PosSemidef ∧ N.PosSemidef ∧\n      P - N = A - D ∧ v = (Matrix.trace (P + N)).re}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any positive input dimension $d$ and any density matrix $\\rho\\in\\mathbb C^{d\\times d}$, so $\\rho\\succeq 0$ and $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "input-state",
+      "lean_fragment": "  ∀ (d m : ℕ) (outDim : Fin m → ℕ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (K : (k : Fin m) → Matrix (Fin (outDim k)) (Fin d) ℂ),\n    0 < d →\n    (∀ k : Fin m, 0 < outDim k) →\n    ρ.PosSemidef →\n    ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take any finite family of Kraus operators $K_k\\in\\mathbb C^{d_k\\times d}$ with positive output dimensions $d_k$, which may vary with $k$. Use the chosen input and output bases. Each $K_k$ is incoherent, meaning that every column has at most one nonzero entry.",
+      "id": "incoherent-kraus-family",
+      "lean_fragment": "  ∀ (d m : ℕ) (outDim : Fin m → ℕ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (K : (k : Fin m) → Matrix (Fin (outDim k)) (Fin d) ℂ),\n    0 < d →\n    (∀ k : Fin m, 0 < outDim k) →\n    ρ.PosSemidef →\n    ρ.trace = 1 →\n    (∀ (k : Fin m) (i : Fin d) (a b : Fin (outDim k)),\n      a ≠ b → K k a i = 0 ∨ K k b i = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\n\\sum_k K_k^\\dagger K_k=I_d.\n\\]",
+      "id": "kraus-completeness",
+      "lean_fragment": "    (∑ k : Fin m, (K k).conjTranspose * K k) = (1 : Matrix (Fin d) (Fin d) ℂ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the state and Kraus family in the assumptions, put\n\\[\np_k=\\operatorname{Tr}(K_k\\rho K_k^\\dagger),\\qquad\n\\rho_k=p_k^{-1}K_k\\rho K_k^\\dagger\\quad(p_k>0).\n\\]",
+      "id": "selected-branches",
+      "lean_fragment": "    let branch := fun k : Fin m => K k * ρ * (K k).conjTranspose\n    let probability := fun k : Fin m => (Matrix.trace (branch k)).re\n    (∑ k : Fin m, if 0 < probability k then\n      probability k * coherence (outDim k) (((probability k : ℂ)⁻¹) • branch k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does trace-distance coherence satisfy strong monotonicity for every such state and Kraus family?\n\\[\n\\sum_{k:\\,p_k>0}p_k C_{\\mathrm{tr}}(\\rho_k)\\le C_{\\mathrm{tr}}(\\rho).\n\\]",
+      "id": "strong-monotonicity",
+      "lean_fragment": "    (∑ k : Fin m, if 0 < probability k then\n      probability k * coherence (outDim k) (((probability k : ℂ)⁻¹) • branch k)\n      else 0) ≤ coherence d ρ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e1b7119b41a1da9518dea197a28427060f2b62c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the full comparison for finite-dimensional density matrices and arbitrary finite families of incoherent Kraus operators. It measures coherence by the paper’s semidefinite optimization and weights each normalized output by its outcome probability.",
+      "credit": "Swapan Rana, Preeti Parashar, and Maciej Lewenstein ask the question on page one and state the conjecture on page four. They prove the qubit and X state cases and give the semidefinite optimization for arbitrary states.",
+      "motivation": "The conjecture asks whether the average trace-distance coherence of the recorded outcomes of an incoherent operation can exceed the coherence of the input state.",
+      "statement": "For each dimension $n$, let $\\mathcal I_n$ be the set of diagonal positive semidefinite matrices of trace one in the chosen basis. For a density matrix $\\sigma$ on $\\mathbb C^n$, define its trace-distance coherence by\n\\[\nC_{\\mathrm{tr}}(\\sigma)=\\min_{\\delta\\in\\mathcal I_n}\\|\\sigma-\\delta\\|_1,\n\\qquad\n\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n\\]\nFor the state and Kraus family in the assumptions, put\n\\[\np_k=\\operatorname{Tr}(K_k\\rho K_k^\\dagger),\\qquad\n\\rho_k=p_k^{-1}K_k\\rho K_k^\\dagger\\quad(p_k>0).\n\\]\nDoes trace-distance coherence satisfy strong monotonicity for every such state and Kraus family?\n\\[\n\\sum_{k:\\,p_k>0}p_k C_{\\mathrm{tr}}(\\rho_k)\\le C_{\\mathrm{tr}}(\\rho).\n\\]",
+      "title": "Rana–Parashar–Lewenstein conjecture on strong monotonicity of trace-distance coherence"
+    },
+    "zh": {
+      "contribution": "冻结命题对任意有限维密度矩阵和任意有限非相干 Kraus 算子族陈述这一比较，采用论文的半定规划表示迹距离相干性，并以结果概率加权各归一化输出。",
+      "credit": "Swapan Rana、Preeti Parashar 和 Maciej Lewenstein 在第一页提出问题，在第四页陈述全称猜想。他们证明量子比特和 X 态的情形，并给出适用于任意态的半定规划。",
+      "motivation": "原问题询问记录非相干操作的分支结果后，按各分支概率加权的输出迹距离相干性是否可能超过输入态的相干性。",
+      "statement": "对每个维数 $n$，记 $\\mathcal I_n$ 为在所选基下对角、半正定且迹为一的矩阵集合。对 $\\mathbb C^n$ 上的密度矩阵 $\\sigma$，定义迹距离相干性\n\\[\nC_{\\mathrm{tr}}(\\sigma)=\\min_{\\delta\\in\\mathcal I_n}\\|\\sigma-\\delta\\|_1,\n\\qquad\n\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n\\]\n对假设中的状态和 Kraus 算子族，令\n\\[\np_k=\\operatorname{Tr}(K_k\\rho K_k^\\dagger),\\qquad\n\\rho_k=p_k^{-1}K_k\\rho K_k^\\dagger\\quad(p_k>0).\n\\]\n迹距离相干性对每个这样的状态和 Kraus 算子族都满足强单调性吗？\n\\[\n\\sum_{k:\\,p_k>0}p_k C_{\\mathrm{tr}}(\\rho_k)\\le C_{\\mathrm{tr}}(\\rho).\n\\]",
+      "title": "Rana–Parashar–Lewenstein 关于迹距离相干性强单调性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004315-77E0-StrongMonotonicityOfTraceDistanceCoherence",
+  "review_scope": {
+    "boundary_cases": "Singular density matrices and singleton dimensions are allowed. Zero-probability branches contribute zero. Completeness is impossible for an empty family on a positive-dimensional input.",
+    "correspondence": {
+      "conclusion": "For every such state and operation the probability-weighted sum over positive-probability normalized outputs is at most the input trace-distance coherence.",
+      "correspondence": "The spectral decomposition realizes the trace-norm minimum as the semidefinite infimum. Applying each operator to a basis projector gives the column criterion. Taking the real trace and dividing by its positive value gives the original outcome weights and output states.",
+      "definitions": "The diagonal reference state is positive semidefinite with unit trace. Equation Twelve minimizes the real trace of a sum of positive semidefinite matrices whose difference is the state minus that reference.",
+      "hypotheses": "The input and output spaces are finite and positive-dimensional. The input is a density matrix. Every operator preserves diagonal states on its own branch and the sum of their conjugate-transpose products is the input identity.",
+      "reviewer": "site-review-XpFDJRYYvI8EqyiHvHifTHM50DPwJ1nNbieSM7G3kU4",
+      "scope": "The registered claim is the unnumbered all-state conjecture. Corollary Three and Proposition Four prove special cases. Conjecture Seven is the separately registered comparison between entrywise coherence and relative entropy coherence.",
+      "source_statement": "Page one asks whether the trace-distance coherence in Equation Two satisfies the selective monotonicity inequality of Equation One for every state. The paragraph after Equation Twelve on page four presents this as the general conjecture."
+    },
+    "dependencies": "The equivalence uses the Hermitian spectral theorem, the trace norm triangle inequality, compactness of the diagonal state simplex, and linear algebra of branch conjugation and traces. The frozen Lean target imports Mathlib.",
+    "domains": "Complex matrices on a positive finite input dimension and independently positive finite output dimensions. The number of Kraus operators is arbitrary and finite, and operators may be rectangular.",
+    "nonvacuity": "The singleton identity operator is complete and incoherent on any positive input dimension for any density matrix and attains equality. A zero operator may be appended to exercise the zero-probability case.",
+    "preparer": "site-publication-2e1b7119b41a1da9518dea197a28427060f2b62c",
+    "reviewer": "site-review-XpFDJRYYvI8EqyiHvHifTHM50DPwJ1nNbieSM7G3kU4",
+    "source_sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28",
+    "target_digest": "a11554d75fae2d06188f146c32e7bf8f53c07eafe64280611a716c19898457ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Swapan Rana",
+      "Preeti Parashar",
+      "Maciej Lewenstein"
+    ],
+    "locator": "Page one, Section One, Equations One and Two and the question after Equation Two. Page four, Section Two, subsection C, the conjecture after Equation Twelve.",
+    "path": "README.md",
+    "prior_credit": "Rana, Parashar, and Lewenstein prove strong monotonicity for qubits and X states and give a semidefinite program for the trace-distance coherence of arbitrary states.",
+    "revision": "2e1b7119b41a1da9518dea197a28427060f2b62c",
+    "sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28"
+  },
+  "source_digest": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28",
+  "sources": {
+    "README.md": {
+      "sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  let diagonalState := fun (n : ℕ) (D : Matrix (Fin n) (Fin n) ℂ) =>\n    D.PosSemidef ∧ D.trace = 1 ∧ ∀ i j : Fin n, i ≠ j → D i j = 0\n  let coherence := fun (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) =>\n    sInf {v : ℝ | ∃ D P N : Matrix (Fin n) (Fin n) ℂ,\n      diagonalState n D ∧ P.PosSemidef ∧ N.PosSemidef ∧\n      P - N = A - D ∧ v = (Matrix.trace (P + N)).re}\n  ∀ (d m : ℕ) (outDim : Fin m → ℕ)\n    (ρ : Matrix (Fin d) (Fin d) ℂ)\n    (K : (k : Fin m) → Matrix (Fin (outDim k)) (Fin d) ℂ),\n    0 < d →\n    (∀ k : Fin m, 0 < outDim k) →\n    ρ.PosSemidef →\n    ρ.trace = 1 →\n    (∀ (k : Fin m) (i : Fin d) (a b : Fin (outDim k)),\n      a ≠ b → K k a i = 0 ∨ K k b i = 0) →\n    (∑ k : Fin m, (K k).conjTranspose * K k) = (1 : Matrix (Fin d) (Fin d) ℂ) →\n    let branch := fun k : Fin m => K k * ρ * (K k).conjTranspose\n    let probability := fun k : Fin m => (Matrix.trace (branch k)).re\n    (∑ k : Fin m, if 0 < probability k then\n      probability k * coherence (outDim k) (((probability k : ℂ)⁻¹) • branch k)\n      else 0) ≤ coherence d ρ\n",
+    "state": "preparing",
+    "target_digest": "a11554d75fae2d06188f146c32e7bf8f53c07eafe64280611a716c19898457ae"
+  },
+  "target_id": "proposition"
+}
