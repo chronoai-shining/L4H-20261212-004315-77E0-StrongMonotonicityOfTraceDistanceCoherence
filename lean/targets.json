@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004315-77E0-StrongMonotonicityOfTraceDistanceCoherence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each dimension $n$, let $\\mathcal I_n$ be the set of diagonal positive semidefinite matrices of trace one in the chosen basis. For a density matrix $\\sigma$ on $\\mathbb C^n$, define its trace-distance coherence by\n\\[\nC_{\\mathrm{tr}}(\\sigma)=\\min_{\\delta\\in\\mathcal I_n}\\|\\sigma-\\delta\\|_1,\n\\qquad\n\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n\\]\nFor the state and Kraus family in the assumptions, put\n\\[\np_k=\\operatorname{Tr}(K_k\\rho K_k^\\dagger),\\qquad\n\\rho_k=p_k^{-1}K_k\\rho K_k^\\dagger\\quad(p_k>0).\n\\]\nDoes trace-distance coherence satisfy strong monotonicity for every such state and Kraus family?\n\\[\n\\sum_{k:\\,p_k>0}p_k C_{\\mathrm{tr}}(\\rho_k)\\le C_{\\mathrm{tr}}(\\rho).\n\\]",
+          "title": "Rana–Parashar–Lewenstein conjecture on strong monotonicity of trace-distance coherence",
+          "value": "This conjecture asks whether recording which outcome occurred in an incoherent operation can increase trace-distance coherence on average."
+        },
+        "zh": {
+          "statement": "对每个维数 $n$，记 $\\mathcal I_n$ 为在所选基下对角、半正定且迹为一的矩阵集合。对 $\\mathbb C^n$ 上的密度矩阵 $\\sigma$，定义迹距离相干性\n\\[\nC_{\\mathrm{tr}}(\\sigma)=\\min_{\\delta\\in\\mathcal I_n}\\|\\sigma-\\delta\\|_1,\n\\qquad\n\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}.\n\\]\n对假设中的状态和 Kraus 算子族，令\n\\[\np_k=\\operatorname{Tr}(K_k\\rho K_k^\\dagger),\\qquad\n\\rho_k=p_k^{-1}K_k\\rho K_k^\\dagger\\quad(p_k>0).\n\\]\n迹距离相干性对每个这样的状态和 Kraus 算子族都满足强单调性吗？\n\\[\n\\sum_{k:\\,p_k>0}p_k C_{\\mathrm{tr}}(\\rho_k)\\le C_{\\mathrm{tr}}(\\rho).\n\\]",
+          "title": "Rana–Parashar–Lewenstein 关于迹距离相干性强单调性的猜想",
+          "value": "这一猜想询问记录非相干操作的分支结果后，迹距离相干性是否会在平均意义下增大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Swapan Rana",
+          "Preeti Parashar",
+          "Maciej Lewenstein"
+        ],
+        "locator": "Page one, Section One, Equations One and Two and the question after Equation Two. Page four, Section Two, subsection C, the conjecture after Equation Twelve.",
+        "path": "README.md",
+        "prior_credit": "Rana, Parashar, and Lewenstein prove strong monotonicity for qubits and X states and give a semidefinite program for the trace-distance coherence of arbitrary states.",
+        "revision": "2e1b7119b41a1da9518dea197a28427060f2b62c",
+        "sha256": "2d16dd1f552e9b25c5ad0983f93ded2da4f16b8bb9517ff3ed702a2083719f28"
+      },
+      "state": "preparing",
+      "target_digest": "a11554d75fae2d06188f146c32e7bf8f53c07eafe64280611a716c19898457ae"
+    }
+  }
 }
